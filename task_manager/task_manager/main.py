@@ -15,8 +15,13 @@ from task import (MAX_DESCRIPTION_LENGTH, MAX_TITLE_LENGTH, PRIORITIES,
                   validate_description, validate_title)
 
 # Save next to this file so it works whichever folder you run it from.
-DATA_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                         "tasks.json")
+# Some online editors do not set __file__, so fall back to the current
+# folder in that case instead of crashing.
+try:
+    DATA_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                             "tasks.json")
+except NameError:
+    DATA_FILE = "tasks.json"
 
 MENU = """
 ========== TASK MANAGER ==========
